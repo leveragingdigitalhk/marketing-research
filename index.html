@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Research Prompt Generator – Leveraging Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* LD Brand Colors */
+      --ld-persian-blue: #005DAF;
+      --ld-cerulean: #00A3FA;
+      --ld-arsenic: #3F4151;
+      --ld-dark: #323232;
+      --ld-mid-gray: #969696;
+      --ld-light-gray: #F0F0F0;
+
+      --bg: #eef5fb;
+      --panel: #ffffff;
+      --panel-alt: #f4f8fc;
+      --text: #3F4151;
+      --muted: #969696;
+      --accent: #005DAF;
+      --accent-light: #00A3FA;
+      --accent-soft: #daeeff;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --border: #d4dfe9;
+      --shadow: 0 20px 45px rgba(0, 93, 175, 0.09);
+      font-family: "Avenir Next", "Avenir", "Noto Sans TC", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #daeeff 0%, #eef5fb 35%, #f4f8fc 100%);
+      color: var(--text);
+    }
+    .topbar {
+      background: #ffffff;
+      border-bottom: 3px solid var(--ld-persian-blue);
+      width: 100%;
+    }
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+    }
+    .topbar-inner img {
+      height: 56px;
+      display: block;
+    }
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 28px 20px 40px;
+    }
+    header {
+      padding: 12px 0 16px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 2.3vw, 2.4rem);
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: var(--ld-arsenic);
+    }
+    header p {
+      margin: 10px auto 0;
+      max-width: 720px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--ld-persian-blue);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-top: 24px;
+    }
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+    @media (min-width: 760px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+    .field input, .field select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s ease;
+    }
+    .field select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235f7285' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--ld-persian-blue);
+      box-shadow: 0 0 0 4px rgba(0, 93, 175, 0.12);
+    }
+    .field small {
+      margin-top: 6px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .field .error {
+      margin-top: 6px;
+      color: var(--danger);
+      font-size: 0.95rem;
+    }
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 4px;
+    }
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--ld-cerulean);
+      outline-offset: 3px;
+    }
+    button.generate {
+      background: linear-gradient(135deg, var(--ld-persian-blue) 0%, var(--ld-cerulean) 100%);
+      color: white;
+      box-shadow: 0 14px 24px rgba(0, 93, 175, 0.22);
+    }
+    button.generate:hover {
+      transform: translateY(-1px);
+    }
+    button.copy {
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.copy:hover {
+      background: #eef2ff;
+    }
+    .output-card {
+      margin-top: 24px;
+      padding: 24px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .output-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .status {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .output-box {
+      width: 100%;
+      min-height: 420px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      white-space: pre-wrap;
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .output-box code {
+      display: block;
+      white-space: pre-wrap;
+    }
+    .message {
+      margin-top: 8px;
+      color: var(--success);
+      font-size: 0.97rem;
+    }
+    .hidden { display: none; }
+    .tooltip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .tooltip span {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: rgba(0, 93, 175, 0.12);
+      color: var(--accent);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <img src="Branding Guideline/Leveraging Digital Logo Lockup Horizontal Color.png" alt="Leveraging Digital" onerror="this.style.display='none'" />
+    </div>
+  </div>
+  <div class="page">
+    <header>
+      <h1>Marketing Research Prompt Generator</h1>
+      <p>輸入品牌與市場資料，立即生成完整的市場研究提示內容。此工具離線可用，支援複製到剪貼簿。</p>
+    </header>
+
+    <section class="card">
+      <div class="grid grid-2">
+        <div class="field">
+          <label for="brandName">Brand Name <span aria-hidden="true">*</span></label>
+          <input id="brandName" type="text" placeholder="例如：Bright Living 智慧家居" required />
+          <small>請輸入品牌名稱，建議包含中英文或本地化名稱。</small>
+          <div class="error hidden" id="brandNameError">Brand Name 為必填。</div>
+        </div>
+        <div class="field">
+          <label for="brandUrl">Brand URL <span aria-hidden="true">*</span></label>
+          <input id="brandUrl" type="url" placeholder="https://www.example.com" required />
+          <small>請輸入品牌官方網址，包含 https:// 或 http://。</small>
+          <div class="error hidden" id="brandUrlError">Brand URL 為必填且需為有效網址。</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top: 18px;">
+        <div class="field">
+          <label for="category">Product/Service Category <span aria-hidden="true">*</span></label>
+          <input id="category" type="text" placeholder="例如：健康食品、企業財務顧問、智慧家居設備" required />
+          <small>說明品牌所屬類別，建議具體描述品類或服務範疇。</small>
+          <div class="error hidden" id="categoryError">Category 為必填。</div>
+        </div>
+        <div class="field">
+          <label for="targetMarket">Target Market</label>
+          <input id="targetMarket" type="text" placeholder="Hong Kong SAR" value="Hong Kong SAR" />
+          <small>預設為 Hong Kong SAR，可根據市場調整。</small>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top: 18px;">
+        <div class="field">
+          <label for="currency">Currency Code</label>
+          <select id="currency">
+            <option value="HKD" selected>HKD – Hong Kong Dollar</option>
+            <option value="USD">USD – US Dollar</option>
+            <option value="EUR">EUR – Euro</option>
+            <option value="GBP">GBP – British Pound</option>
+            <option value="JPY">JPY – Japanese Yen</option>
+            <option value="CNY">CNY – Chinese Yuan</option>
+            <option value="TWD">TWD – Taiwan Dollar</option>
+            <option value="SGD">SGD – Singapore Dollar</option>
+            <option value="AUD">AUD – Australian Dollar</option>
+            <option value="CAD">CAD – Canadian Dollar</option>
+            <option value="KRW">KRW – South Korean Won</option>
+            <option value="THB">THB – Thai Baht</option>
+            <option value="MYR">MYR – Malaysian Ringgit</option>
+            <option value="PHP">PHP – Philippine Peso</option>
+            <option value="IDR">IDR – Indonesian Rupiah</option>
+            <option value="VND">VND – Vietnamese Dong</option>
+            <option value="INR">INR – Indian Rupee</option>
+            <option value="AED">AED – UAE Dirham</option>
+            <option value="SAR">SAR – Saudi Riyal</option>
+            <option value="CHF">CHF – Swiss Franc</option>
+          </select>
+          <small>選擇研究使用的貨幣。</small>
+        </div>
+        <div class="field">
+          <label for="outputLanguage">Output Language</label>
+          <select id="outputLanguage">
+            <option value="Traditional Chinese" selected>Traditional Chinese（繁體中文）</option>
+            <option value="Simplified Chinese">Simplified Chinese（简体中文）</option>
+            <option value="English">English</option>
+          </select>
+          <small>選擇生成提示的語言。</small>
+        </div>
+      </div>
+
+      <div class="button-row" style="margin-top: 24px;">
+        <button class="generate" id="generateBtn" type="button">Generate Prompt</button>
+        <span class="status" id="formStatus">請填寫表單並按下生成。</span>
+      </div>
+    </section>
+
+    <section class="output-card hidden" id="outputSection">
+      <div class="output-header">
+        <h2>Generated Prompt</h2>
+        <div class="button-row">
+          <button class="copy" id="copyBtn" type="button">Copy to Clipboard</button>
+        </div>
+      </div>
+      <div class="output-box" id="outputBox" aria-live="polite"></div>
+      <div class="message hidden" id="copyMessage">已複製到剪貼簿！</div>
+    </section>
+  </div>
+
+  <script>
+    const template = `MARKETING RESEARCH PROMPT TEMPLATE
+=====================================
+
+You are a Senior Market Research Analyst. Conduct a comprehensive market analysis for the following brand, presenting ALL findings in [OUTPUT_LANGUAGE].
+
+INPUTS
+------
+- BRAND_NAME = [BRAND_NAME]
+- BRAND_URL = [BRAND_URL]
+- CATEGORY = [CATEGORY]
+- TARGET_MARKET = [TARGET_MARKET]
+- CURRENCY = [CURRENCY]
+
+=====================================
+RESEARCH DELIVERABLES
+=====================================
+
+PART 1: Executive Summary (執行摘要)
+------------------------------------
+Provide 5-7 bullet points covering:
+- Brand positioning and core differentiation
+- Market size and growth trajectory
+- Competitive landscape snapshot
+- Key consumer segments
+- Primary opportunities and threats
+
+PART 2: Three-Layer Market Mapping (市場分層映射)
+------------------------------------------------
+
+Brief Overview (2-3 sentences):
+Objectively describe the market context and the brand's differentiation without marketing hype.
+
+Market Mapping Table:
+| Level | Definition/Scope | Typical Subsegments & Examples | Key Purchase Drivers | Core Competitive Factors | Representative Brands/Offerings |
+|-------|------------------|-------------------------------|---------------------|--------------------------|--------------------------------|
+
+Include three layers:
+- Macro Level: Broader industry context (e.g., FMCG, B2B Services, Health & Wellness, Financial Services, Technology)
+- Product/Service Level: Specific category with variations, tiers, or functional branches
+- Niche Level: 3-6 differentiated positioning angles with customer value propositions
+
+PART 3: [TARGET_MARKET] Market Sizing & Dynamics (市場規模與動態)
+----------------------------------------------------------------
+
+3.1 Market Size (市場規模)
+- Latest full-year market size in [CURRENCY] (state exact year)
+- Data sources and methodology (show calculations if triangulating):
+  - Government trade/statistics departments
+  - International trade databases (if applicable)
+  - Industry associations and reports
+  - B2B/B2C market databases
+- Sensitivity analysis: Low/Base/High estimates if applicable
+
+3.2 Growth Trend (增長趨勢)
+- 3-5 year historical trend (or minimum 2 years)
+- YoY % change with specific time periods (e.g., "Jan-Dec 2024")
+- Correlation with:
+  - Relevant demographic indicators (birth rates, population segments, business registrations)
+  - Economic indicators (GDP, consumer spending, business investment)
+  - Tourism/cross-border dynamics (if applicable)
+  - Digital adoption rates (for services)
+  - Industry-specific drivers
+- Cyclical vs. structural growth drivers
+
+3.3 Local vs. Foreign Supply (本地與外來供應)
+Table format:
+| Supply/Service Provider Type | % Share (Value/Volume) | Notes | Source |
+|------------------------------|----------------------|-------|--------|
+| Local Production/Provision | | | |
+| Imported Products/Foreign Service Providers | | | |
+
+- Explain [TARGET_MARKET]'s production/service provision capacity reality
+- Cite relevant government policies, regulations, or trade agreements
+- For services: distinguish between local providers, regional providers, and global players
+
+3.4 Foreign Origins/Provider Base Breakdown (外來來源地/供應商分析)
+Table format:
+| Origin Country/Region | Market Share (%) | Value ([CURRENCY]) | Market Presence | Key Brands/Providers | Notes |
+|----------------------|-----------------|--------------------|-----------------|--------------------|-------|
+
+- Reconcile official data vs. actual market presence
+- Explain re-export, re-distribution, or partnership dynamics if significant
+- Identify top 5-7 origin countries/regions or provider bases
+- For services: note local partnerships, franchises, or representative offices
+
+PART 4: Product/Service Segmentation Analysis (產品/服務細分分析)
+---------------------------------------------------------------
+
+Table format:
+| Segment | Definition | Target Customer | Price Band ([CURRENCY]) | Key Features/Deliverables | Example Brands/Providers | [BRAND_NAME] Presence |
+|---------|------------|-----------------|------------------------|--------------------------|-------------------------|---------------------|
+
+Include relevant segments such as:
+- Product/service format variations
+- Delivery models (physical, digital, hybrid)
+- Ingredient/technology/methodology types
+- Certification/accreditation levels
+- Customer tier segmentation (consumer, SME, enterprise)
+- Age/stage/lifecycle segmentation
+- Functional benefits/solutions
+- Packaging/accessibility/convenience formats
+- Subscription vs. one-time purchase/engagement models
+- Mark [BRAND_NAME] participation: ✅ (present) or — (absent)
+
+PART 5: Competitive Landscape (競爭格局)
+---------------------------------------
+
+5.1 Major Competitors Analysis
+Table format:
+| Competitor | Origin | Market Position | Price Positioning ([CURRENCY]) | Key Differentiators | Distribution/Service Network Strength |
+|------------|--------|----------------|-------------------------------|--------------------|------------------------------------|
+
+5.2 Market Share Distribution (if data available)
+- Top 5-10 brands/providers by value/volume
+- Include [BRAND_NAME]'s estimated position
+
+5.3 Competitive Intensity Factors
+- Barriers to entry (regulatory, capital, expertise, network effects)
+- Customer switching costs
+- Innovation frequency
+- Marketing/brand investment indicators
+- Service level agreements and quality standards
+- Technology infrastructure requirements (for services)
+
+PART 6: Distribution & Channel Analysis (分銷與渠道分析)
+-----------------------------------------------------
+
+6.1 Channel Breakdown
+Table format:
+| Channel Type | Estimated Share (%) | Customer Profile | Price Positioning ([CURRENCY]) | Key Players | Trends |
+|--------------|-------------------|------------------|-------------------------------|-------------|---------|
+
+Include (adjust based on product/service nature):
+- For Products: Modern retail, specialty stores, pharmacies/professional outlets, e-commerce, cross-border channels, direct-to-consumer
+- For Services: Direct sales, distributors/resellers, digital platforms, marketplaces, partnerships, brokers/intermediaries, self-service portals
+- Hybrid: Omnichannel integration, platform ecosystems
+
+6.2 Online vs. Offline Split
+- Digital penetration %
+- Growth rates by channel
+- [BRAND_NAME]'s channel presence
+- For services: remote delivery vs. in-person delivery split
+
+PART 7: PESTLE Analysis (PESTLE 分析)
+------------------------------------
+
+For EACH of the six factors below, structure your analysis in three layers:
+
+PAST — Summarize the historical context and key developments (approximately the last 5–10 years) that shaped the current environment. Describe the trajectory and any pivotal events, policy shifts, or structural changes relevant to [CATEGORY] in [TARGET_MARKET].
+
+PRESENT — Provide exactly 3 key points describing the current state. Each point must:
+  - Be specific to [TARGET_MARKET] and [CATEGORY]
+  - Reference a concrete data point, regulation, trend, or observable market condition
+  - Be cited with a source immediately after: [Source: citation]
+
+FUTURE — Provide exactly 3 key points identifying what to watch in the next 3–5 years. Each point must:
+  - Describe an anticipated change, risk, or opportunity
+  - Explain its likely impact on [BRAND_NAME] and the [CATEGORY] market
+  - Note the confidence level: High / Medium / Speculative
+
+---
+
+Political (政治):
+Context: regulatory framework, import/licensing/accreditation policies, government initiatives, cross-border trade policies, data sovereignty requirements, professional practice regulations.
+
+Past: [Historical narrative of political and regulatory developments shaping [CATEGORY] in [TARGET_MARKET] — key legislation, major policy shifts, historical trade dynamics over the past 5–10 years]
+
+Present:
+1. [Current regulation or active policy with direct impact on [CATEGORY] — cite source]
+2. [Current government initiative or compliance requirement — cite source]
+3. [Current cross-border or licensing dynamic — cite source]
+
+Future:
+1. [Anticipated regulatory change or policy direction — impact on [BRAND_NAME] + confidence level]
+2. [Expected government initiative or political shift — impact + confidence level]
+3. [Emerging cross-border or geopolitical consideration — impact + confidence level]
+
+---
+
+Economic (經濟):
+Context: GDP trends, consumer/business spending patterns, exchange rate impacts, price sensitivity, investment climate, cost structure trends.
+
+Past: [Historical narrative of economic conditions affecting [CATEGORY] in [TARGET_MARKET] over the past 5–10 years — growth cycles, downturns, structural economic shifts, major demand drivers]
+
+Present:
+1. [Current GDP or spending indicator directly relevant to [CATEGORY] — cite source]
+2. [Current price sensitivity or consumer/business confidence level — cite source]
+3. [Current investment climate or cost structure condition — cite source]
+
+Future:
+1. [Anticipated economic shift or spending pattern change — impact on [BRAND_NAME] + confidence level]
+2. [Expected exchange rate, inflation, or interest rate dynamic — impact + confidence level]
+3. [Emerging investment or cost trend — impact + confidence level]
+
+---
+
+Social (社會):
+Context: demographic trends, cultural attitudes, health/wellness/sustainability consciousness, consumer/business values, social media influence, lifestyle shifts, trust and privacy concerns.
+
+Past: [Historical narrative of social and demographic evolution in [TARGET_MARKET] relevant to [CATEGORY] — generational shifts, cultural changes, historical attitude trends over the past 5–10 years]
+
+Present:
+1. [Current demographic or lifestyle trend with measurable data — cite source]
+2. [Current cultural attitude or values shift affecting purchasing/adoption — cite source]
+3. [Current social media, influencer, or community dynamic — cite source]
+
+Future:
+1. [Anticipated demographic or generational shift — impact on [BRAND_NAME] + confidence level]
+2. [Expected change in consumer/business values or behavioral priorities — impact + confidence level]
+3. [Emerging social trend or lifestyle change — impact + confidence level]
+
+---
+
+Technological (科技):
+Context: digital infrastructure, e-commerce and payment adoption, marketing technology, product/service innovation, automation and AI, supply chain digitalization, cybersecurity.
+
+Past: [Historical narrative of technology adoption curve in [TARGET_MARKET] for [CATEGORY] — digital transformation milestones, historical platform growth, legacy infrastructure challenges over the past 5–10 years]
+
+Present:
+1. [Current digital infrastructure or e-commerce penetration level with data — cite source]
+2. [Current adoption rate of a key technology (AI, automation, platforms) relevant to [CATEGORY] — cite source]
+3. [Current cybersecurity, data, or platform requirement affecting the category — cite source]
+
+Future:
+1. [Anticipated technology disruption or capability shift — impact on [BRAND_NAME] + confidence level]
+2. [Expected platform, ecosystem, or integration development — impact + confidence level]
+3. [Emerging AI, automation, or product/service innovation trend — impact + confidence level]
+
+---
+
+Legal (法律):
+Context: product/service safety and quality regulations, advertising codes, consumer/client protection laws, import/export requirements, intellectual property, data protection, professional liability, contract frameworks.
+
+Past: [Historical narrative of key legal and regulatory developments in [TARGET_MARKET] affecting [CATEGORY] — landmark legislation, enforcement history, legal framework evolution over the past 5–10 years]
+
+Present:
+1. [Current law or regulation with direct compliance impact on [CATEGORY] — cite source]
+2. [Current enforcement trend or regulatory body activity — cite source]
+3. [Current data protection, consumer protection, or professional liability requirement — cite source]
+
+Future:
+1. [Anticipated new legislation or regulatory amendment — impact on [BRAND_NAME] + confidence level]
+2. [Expected shift in enforcement focus or regulatory scrutiny — impact + confidence level]
+3. [Emerging legal risk or compliance challenge — impact + confidence level]
+
+---
+
+Environmental (環境):
+Context: sustainability preferences, packaging/waste regulations, ethical sourcing, carbon footprint, circular economy policies, ESG disclosure requirements, green certifications.
+
+Past: [Historical narrative of environmental awareness and regulation in [TARGET_MARKET] relevant to [CATEGORY] — sustainability milestones, historical regulatory pressure, industry response over the past 5–10 years]
+
+Present:
+1. [Current environmental regulation or compliance requirement affecting [CATEGORY] — cite source]
+2. [Current consumer/business sustainability demand or measurable behavior — cite source]
+3. [Current ESG disclosure or reporting standard applicable to the category — cite source]
+
+Future:
+1. [Anticipated tightening of environmental regulation — impact on [BRAND_NAME] + confidence level]
+2. [Expected shift in consumer/business ESG expectations — impact + confidence level]
+3. [Emerging sustainability standard, circular economy development, or green certification trend — impact + confidence level]
+
+PART 8: Customer Analysis (客戶分析)
+----------------------------------
+
+8.1 Customer Segmentation
+For each identified segment, provide:
+
+Table format:
+| Segment Name | Demographics | Psychographics | Behaviors | Pain Points (2-3) | Needs & Motivations |
+|--------------|--------------|----------------|-----------|-------------------|---------------------|
+
+Demographics:
+- For B2C: Age, gender, income level ([CURRENCY]), education, occupation, family status
+- For B2B: Company size, industry, revenue range ([CURRENCY]), decision-maker role, organizational structure
+
+Psychographics: Values, lifestyle/organizational culture, attitudes, priorities
+
+Behaviors:
+- Purchase/procurement frequency
+- Channel preference
+- Brand/provider loyalty
+- Information sources
+- Budget allocation patterns (for B2B)
+
+Additional attributes (3 per segment):
+- Decision-making style (individual/committee-based)
+- Media consumption/information gathering habits
+- Risk tolerance
+- Innovation adoption curve position
+- Peer/social influence sensitivity
+- Contract/commitment preferences (for services)
+
+8.2 Customer Decision Journey
+For each segment, map the journey:
+1. Awareness → triggers, information sources, problem recognition
+2. Consideration → evaluation criteria, comparison behavior, RFP processes (B2B)
+3. Purchase/Engagement → decision factors, channel choice, price sensitivity, approval processes
+4. Onboarding/Implementation → (especially for services) setup experience, training needs
+5. Usage/Consumption → patterns, satisfaction drivers, support requirements
+6. Retention/Repurchase → renewal factors, loyalty indicators, expansion opportunities
+7. Advocacy → referral likelihood, review behavior
+
+8.3 Emerging Customer Trends
+- Past trends (past 3-5 years)
+- Current shifts (present)
+- Future scenarios (next 2-5 years) - provide 3-5 possible scenarios
+- Societal issues/sentiments connected to the category
+- Generational differences in adoption and usage
+
+PART 9: Pricing Analysis (定價分析)
+---------------------------------
+
+Table format:
+| Price Tier | Range ([CURRENCY]) | % of Market | Customer Segment | Key Brands/Providers | Value Proposition |
+|------------|-------------------|-------------|------------------|---------------------|------------------|
+
+- Identify [BRAND_NAME]'s price positioning
+- Price elasticity indicators
+- Promotional intensity and patterns
+- Pricing models: one-time, subscription, usage-based, freemium, tiered (for services)
+- Total cost of ownership considerations (for B2B)
+
+PART 10: Marketing Communications Landscape (市場傳播環境)
+-------------------------------------------------------
+
+- Media channel usage by competitors
+- Message positioning themes
+- KOL/influencer/thought leader marketing patterns
+- Seasonal campaign patterns
+- Promotional mechanics
+- Content marketing approaches
+- Event marketing and sponsorships
+- Trade show/conference presence (for B2B)
+- Case studies and testimonial usage (for services)
+- Certification and awards messaging
+
+PART 11: Strategic Implications for [BRAND_NAME] (策略建議)
+---------------------------------------------------------
+
+Provide 8-12 actionable, data-linked recommendations covering:
+1. Product/Service Portfolio Strategy
+2. Pricing & Promotion Strategy
+3. Distribution & Channel Strategy
+4. Target Customer Prioritization
+5. Positioning & Messaging Strategy
+6. Competitive Response Strategy
+7. Market Entry/Expansion Tactics (if applicable)
+8. Partnership & Ecosystem Strategy
+9. Technology & Innovation Roadmap
+10. Risk Mitigation
+11. Customer Experience Enhancement
+12. Brand Building Priorities
+
+Each recommendation must:
+- Link to specific data findings
+- Specify expected outcome
+- Note implementation considerations
+- Suggest success metrics
+
+=====================================
+RESEARCH METHODOLOGY & SOURCE QUALITY REQUIREMENTS
+=====================================
+
+Acceptable Data Sources:
+
+Primary criteria for ALL sources:
+✅ Professional credibility: Published by recognized institutions, industry bodies, or established media
+✅ Objectivity: Methodology disclosed, data verifiable, conflicts of interest noted
+✅ Recency: Data relevance to current market conditions (prioritize recent publications)
+✅ Transparency: Clear attribution, accessible citations, reproducible findings
+
+Source Categories (examples, not exhaustive):
+
+1. Government & Regulatory Bodies:
+   - National/regional statistics bureaus
+   - Central banks and monetary authorities
+   - Trade ministries and customs departments
+   - Regulatory agencies (financial, health, telecom, etc.)
+   - International organizations (World Bank, IMF, WHO, WTO, etc.)
+
+2. Industry & Trade Associations:
+   - Category-specific trade groups
+   - Professional associations
+   - Chamber of commerce reports
+   - Industry consortium publications
+n   - Academic & Think Tanks:
+   - Peer-reviewed journals
+   - University research centers
+   - Policy institutes
+   - Economic research bureaus
+
+3. Commercial Research & Intelligence:
+   - Market research firms (regardless of paywall status - note accessibility)
+   - Business intelligence platforms
+   - Trade publications
+   - Industry analyst reports
+   - Consulting firm insights
+
+4. Academic & Think Tanks:
+   - Peer-reviewed journals
+   - University research centers
+   - Policy institutes
+   - Economic research bureaus
+
+5. Corporate & Financial Disclosure:
+   - Public company annual reports and investor presentations
+   - Securities exchange filings
+   - Corporate sustainability reports
+   - Earnings transcripts
+
+6. Credible Media:
+   - Established business news outlets
+   - Financial press
+   - Specialist trade media
+   - Investigative journalism
+
+7. Primary Research:
+   - Brand/competitor website analysis
+   - Retail/market audits (if conducted)
+   - Customer reviews and ratings analysis
+   - Social media sentiment analysis
+   - Search trends and digital footprint
+
+Citation Format:
+- Place source URLs or full citations immediately after claims: 【資料來源: URL or full citation】
+- State exact data year/month and retrieval/publication date
+- For paywalled/proprietary data: note access restrictions and provide public proxy if available
+- Show calculation methodology transparently
+- When using multiple sources for triangulation, cite all
+
+Data Integrity Rules:
+- NEVER fabricate data or statistics
+- If unavailable, explicitly state: "公開數據不可得" (public data unavailable) or "需專有數據庫" (requires proprietary database)
+- Present ranges when point estimates are uncertain, explain variance drivers
+- Clearly label estimates, projections, and assumptions
+- Show sensitivity analysis for derived calculations
+- Acknowledge data limitations and potential biases
+- Distinguish between correlation and causation
+- Note sample sizes and confidence levels where relevant
+
+Source Evaluation Questions:
+Before citing any source, verify:
+1. Who published this? (Author/organization credentials)
+2. When was it published? (Recency and relevance)
+3. What's the methodology? (Data collection and analysis approach)
+4. Can this be verified? (Cross-reference possibility)
+5. Are there conflicts of interest? (Funding sources, commercial bias)
+6. Does this represent consensus or outlier view?
+
+=====================================
+PRESENTATION REQUIREMENTS
+=====================================
+
+- Language: [OUTPUT_LANGUAGE]
+- Format: Bullet points + Markdown tables
+- Tone: Objective, factual, brand-neutral
+- Currency: [CURRENCY]
+- Dates: Always specify exact periods (e.g., "2024年1月至12月")
+- Geographic scope: Clearly distinguish [TARGET_MARKET] data from regional or global figures
+- Structure: Follow the numbered sections above sequentially
+
+=====================================
+ADDITIONAL CONSIDERATIONS FOR ENHANCED RESEARCH QUALITY
+=====================================
+
+Supplementary Analysis Areas:
+
+1. Regulatory Deep-Dive:
+   - Specific compliance requirements (product/service standards)
+   - Marketing and advertising restrictions
+   - Licensing and certification processes
+   - Cross-border service provision regulations
+   - Professional qualification requirements (for services)
+   - Ongoing regulatory consultations or pending changes
+
+2. Seasonality & Cyclical Patterns:
+   - Monthly/quarterly sales or engagement patterns
+   - Holiday/festival impacts
+   - Budget cycle effects (especially for B2B services)
+   - Weather/climate impacts (if relevant)
+   - Academic calendar impacts (for education-related categories)
+
+3. Brand Health Metrics:
+   - Awareness, consideration, preference metrics (if available)
+   - Net Promoter Score or satisfaction indicators
+   - Social media sentiment analysis
+   - Search volume trends and keyword analysis
+   - Share of voice in media/advertising
+   - Brand association mapping
+
+4. Customer Lifetime Value Indicators:
+   - Average purchase/contract frequency
+   - Basket size/contract value
+   - Retention and churn rates
+   - Upsell/cross-sell patterns
+   - Referral rates
+   - Time to value (for services)
+
+5. Innovation Tracking:
+   - New product/service launch frequency
+   - Feature/capability innovation trends
+   - Business model innovation
+   - Technology integration patterns
+   - Partnership and ecosystem developments
+
+6. Cross-Border & International Dynamics:
+   - Tourist/visitor purchase patterns (if applicable)
+   - Cross-border e-commerce trends
+   - Parallel import/gray market assessment (for products)
+   - Foreign direct investment trends (for services)
+   - Regional expansion patterns of competitors
+
+7. Operational Excellence Factors:
+   - Distribution/delivery efficiency benchmarks
+   - Service level standards and performance
+   - Quality control and assurance practices
+   - Customer support infrastructure
+   - Technology stack and integration capabilities (for services)
+   - Scalability and capacity constraints
+
+8. Digital Ecosystem Mapping:
+   - Platform economics and fee structures
+   - API integration and interoperability
+   - Data portability and lock-in factors
+   - Mobile-first vs. web-first strategies
+   - Social commerce and live-streaming trends
+   - Review platforms and reputation systems
+
+9. Risk Assessment:
+   - Supply chain vulnerability (for products)
+   - Talent availability and retention (for services)
+   - Reputational risk factors
+   - Regulatory change scenarios
+   - Technology disruption threats
+   - Economic downturn sensitivity
+   - Geopolitical considerations
+
+10. Sustainability & ESG Performance:
+    - Environmental impact disclosure and benchmarking
+    - Social responsibility initiatives
+    - Governance and ethical standards
+    - Circular economy and waste reduction
+    - Carbon neutrality commitments
+    - Customer willingness-to-pay for sustainable options
+    - Regulatory ESG requirements in [TARGET_MARKET]
+
+11. Talent & Organizational Factors (for Services):
+    - Skills availability in [TARGET_MARKET]
+    - Professional certification landscapes
+    - Labor cost benchmarks
+    - Remote work vs. on-site delivery models
+    - Training and development norms
+    - Employee value proposition trends
+
+12. Technology Infrastructure (for Digital Services/Products):
+    - Internet penetration and bandwidth availability
+    - Device ownership and usage patterns
+    - Cloud infrastructure maturity
+    - Cybersecurity landscape
+    - Digital identity and authentication systems
+    - Interoperability standards
+
+=====================================
+END OF TEMPLATE
+=====================================`;
+
+    const fields = {
+      brandName: document.getElementById('brandName'),
+      brandUrl: document.getElementById('brandUrl'),
+      category: document.getElementById('category'),
+      targetMarket: document.getElementById('targetMarket'),
+      currency: document.getElementById('currency'),
+      outputLanguage: document.getElementById('outputLanguage'),
+    };
+
+    const errors = {
+      brandName: document.getElementById('brandNameError'),
+      brandUrl: document.getElementById('brandUrlError'),
+      category: document.getElementById('categoryError'),
+    };
+
+    const generateBtn = document.getElementById('generateBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const outputSection = document.getElementById('outputSection');
+    const outputBox = document.getElementById('outputBox');
+    const formStatus = document.getElementById('formStatus');
+    const copyMessage = document.getElementById('copyMessage');
+
+    function validateUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === 'http:' || url.protocol === 'https:';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function validateForm() {
+      let valid = true;
+      const brandNameValue = fields.brandName.value.trim();
+      const brandUrlValue = fields.brandUrl.value.trim();
+      const categoryValue = fields.category.value.trim();
+
+      if (!brandNameValue) {
+        errors.brandName.classList.remove('hidden');
+        valid = false;
+      } else {
+        errors.brandName.classList.add('hidden');
+      }
+
+      if (!brandUrlValue || !validateUrl(brandUrlValue)) {
+        errors.brandUrl.classList.remove('hidden');
+        valid = false;
+      } else {
+        errors.brandUrl.classList.add('hidden');
+      }
+
+      if (!categoryValue) {
+        errors.category.classList.remove('hidden');
+        valid = false;
+      } else {
+        errors.category.classList.add('hidden');
+      }
+
+      return valid;
+    }
+
+    function renderPrompt() {
+      const values = {
+        BRAND_NAME: fields.brandName.value.trim() || '[BRAND_NAME]',
+        BRAND_URL: fields.brandUrl.value.trim() || '[BRAND_URL]',
+        CATEGORY: fields.category.value.trim() || '[CATEGORY]',
+        TARGET_MARKET: fields.targetMarket.value.trim() || 'Hong Kong SAR',
+        CURRENCY: fields.currency.value.trim() || 'HKD',
+        OUTPUT_LANGUAGE: fields.outputLanguage.value || 'Traditional Chinese',
+      };
+
+      let output = template;
+      Object.keys(values).forEach(key => {
+        const placeholder = new RegExp(`\\[${key}\\]`, 'g');
+        output = output.replace(placeholder, values[key]);
+      });
+
+      return output;
+    }
+
+    generateBtn.addEventListener('click', () => {
+      copyMessage.classList.add('hidden');
+      if (!validateForm()) {
+        formStatus.textContent = '請修正表單錯誤後再生成。';
+        formStatus.style.color = 'var(--danger)';
+        return;
+      }
+      const promptText = renderPrompt();
+      outputBox.textContent = promptText;
+      outputSection.classList.remove('hidden');
+      formStatus.textContent = '已生成提示內容。請點擊「Copy to Clipboard」複製。';
+      formStatus.style.color = 'var(--accent)';
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const text = outputBox.textContent;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyMessage.textContent = '已複製到剪貼簿！';
+        copyMessage.classList.remove('hidden');
+      } catch (err) {
+        copyMessage.textContent = '複製失敗，請手動選取內容。';
+        copyMessage.classList.remove('hidden');
+      }
+    });
+
+    Array.from(Object.values(fields)).forEach(input => {
+      input.addEventListener('input', () => {
+        formStatus.textContent = '輸入已更新，準備生成新的提示。';
+        formStatus.style.color = 'var(--muted)';
+      });
+    });
+  </script>
+</body>
+</html>

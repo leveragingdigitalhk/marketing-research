@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(brew install:*)",
+      "Bash(pdftotext \"/Users/wky/Desktop/marketing-research/Branding Guideline/LD Branding Guideline.pdf\" -)",
+      "Bash(python3 -c ':*)"
+    ]
+  }
+}
